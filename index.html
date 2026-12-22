@@ -11,13 +11,20 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Bodoni+Moda:opsz,wght@6..96,400;6..96,500&family=Jost:wght@300;400&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="styles.css">
+<link rel="preload" as="image" href="assets/chanel25.jpg" imagesrcset="assets/chanel25-900.jpg 900w, assets/chanel25.jpg 1200w" imagesizes="100vw">
+<link rel="stylesheet" href="styles.css?v=4">
 </head>
 <body>
 
 <main>
   <section class="hero">
-    <div class="hero-band" role="img" aria-label="The Chanel 25 in black grained calfskin with a gold-tone chain, photographed from the front on a pale studio background"></div>
+    <div class="hero-band">
+      <img class="hero-img" src="assets/chanel25.jpg"
+           srcset="assets/chanel25-900.jpg 900w, assets/chanel25.jpg 1200w"
+           sizes="100vw"
+           alt="The Chanel 25 in black grained calfskin with a gold-tone chain, photographed from the front on a pale studio background"
+           width="1200" height="1401" fetchpriority="high" decoding="async">
+    </div>
     <div class="shell hero-copy">
       <h1>The Chanel 25</h1>
       <div class="hero-text">

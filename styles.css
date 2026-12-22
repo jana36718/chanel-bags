@@ -41,14 +41,22 @@ body {
 
 /* the photograph runs edge to edge, the studio field it was shot on continuing to both margins */
 .hero-band {
+  position: relative;
   height: 100vh;
   min-height: 520px;
   max-height: 1180px;
-  background-color: #f7f7f7;
-  background-image: url(assets/chanel25.jpg);
-  background-repeat: no-repeat;
-  background-position: 50% 50%;
-  background-size: auto 100%;
+  background: #f7f7f7;
+  overflow: hidden;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.hero-img {
+  display: block;
+  height: 100%;
+  width: auto;
+  max-width: none;
   animation: settle 1.8s cubic-bezier(.16, .84, .24, 1) both;
 }
 
@@ -164,7 +172,7 @@ h1 {
     align-items: start;
   }
   .hero-text { padding-top: 6px; }
-  .hero-band { background-size: auto 126%; }
+  .hero-img { height: 126%; }
   .bag.drop { margin-top: clamp(40px, 5vw, 90px); }
 }
 
@@ -179,7 +187,7 @@ h1 {
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .hero-band { animation: none; }
+  .hero-img { animation: none; }
   .js .bag, .js .hero-copy { opacity: 1; transform: none; transition: none; }
   .bag img { transition: none; }
   .bag:hover img { transform: none; }
