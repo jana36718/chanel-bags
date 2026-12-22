@@ -42,9 +42,6 @@ body {
 /* the photograph runs edge to edge, the studio field it was shot on continuing to both margins */
 .hero-band {
   position: relative;
-  height: 100vh;
-  min-height: 520px;
-  max-height: 1180px;
   background: #f7f7f7;
   overflow: hidden;
   display: flex;
@@ -54,8 +51,8 @@ body {
 
 .hero-img {
   display: block;
-  height: 100%;
-  width: auto;
+  width: 100%;
+  height: auto;
   max-width: none;
   animation: settle 1.8s cubic-bezier(.16, .84, .24, 1) both;
 }
@@ -172,7 +169,8 @@ h1 {
     align-items: start;
   }
   .hero-text { padding-top: 6px; }
-  .hero-img { height: 126%; }
+  .hero-band { height: 86vh; min-height: 520px; max-height: 940px; }
+  .hero-img { width: auto; height: 100%; }
   .bag.drop { margin-top: clamp(40px, 5vw, 90px); }
 }
 
