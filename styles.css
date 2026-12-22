@@ -164,6 +164,7 @@ h1 {
     align-items: start;
   }
   .hero-text { padding-top: 6px; }
+  .hero-band { background-size: auto 126%; }
   .bag.drop { margin-top: clamp(40px, 5vw, 90px); }
 }
 
