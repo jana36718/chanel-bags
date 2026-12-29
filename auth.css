@@ -1,61 +1,79 @@
-/* ---------- sign-in: a quiet line in the corner ---------- */
+/* ---------- sign-in: one small pill in the corner ---------- */
 
 .auth {
   position: fixed;
-  right: clamp(14px, 2.2vw, 26px);
-  bottom: clamp(12px, 2vw, 24px);
+  right: clamp(16px, 2.4vw, 30px);
+  bottom: clamp(16px, 2.4vw, 28px);
   z-index: 60;
   font-family: var(--sans);
-  font-size: 9.5px;
-  line-height: 1.6;
-  letter-spacing: 0.16em;
-  text-transform: uppercase;
-  color: var(--ink-credit);
 }
 
 .auth-trigger {
-  display: block;
-  max-width: 46vw;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  max-width: 64vw;
+  padding: 12px 20px 11px;
+  margin: 0;
   overflow: hidden;
   text-overflow: ellipsis;
   white-space: nowrap;
-  padding: 5px 0;
-  margin: 0;
-  background: none;
+  background: var(--ink);
+  color: #fff;
   border: 0;
-  border-bottom: 1px solid rgba(77, 53, 51, 0.2);
-  border-radius: 0;
-  font: inherit;
-  letter-spacing: inherit;
-  text-transform: inherit;
-  color: inherit;
+  border-radius: 999px;
+  font-family: var(--sans);
+  font-size: 10px;
+  font-weight: 400;
+  line-height: 1;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
   cursor: pointer;
-  transition: color 0.4s ease, border-color 0.4s ease;
+  box-shadow: 0 12px 26px -16px rgba(77, 53, 51, 0.7);
+  transition: background-color 0.35s ease, transform 0.35s cubic-bezier(.16, .84, .24, 1),
+              box-shadow 0.35s ease, color 0.35s ease;
 }
 
 .auth-trigger:hover,
 .auth-trigger:focus-visible {
-  color: var(--ink);
-  border-bottom-color: rgba(77, 53, 51, 0.5);
+  background: #382523;
+  transform: translateY(-1px);
+  box-shadow: 0 16px 30px -16px rgba(77, 53, 51, 0.75);
   outline: none;
 }
 
-.auth-trigger.is-in {
-  text-transform: none;
-  letter-spacing: 0.01em;
-  font-size: 10.5px;
-  color: var(--ink-body);
+.auth-trigger:focus-visible {
+  box-shadow: 0 0 0 2px #fff, 0 0 0 4px rgba(77, 53, 51, 0.45);
 }
+
+/* signed in: the same pill, but calm and outlined, carrying the address */
+.auth-trigger.is-in {
+  background: #fff;
+  color: var(--ink);
+  border: 1px solid rgba(77, 53, 51, 0.24);
+  font-size: 10.5px;
+  letter-spacing: 0.02em;
+  text-transform: none;
+  box-shadow: 0 10px 24px -20px rgba(77, 53, 51, 0.5);
+}
+
+.auth-trigger.is-in:hover {
+  background: #fff;
+  border-color: rgba(77, 53, 51, 0.45);
+}
+
+/* ---------- the panel above it ---------- */
 
 .auth-panel {
   position: absolute;
   right: 0;
-  bottom: calc(100% + 16px);
-  width: min(268px, calc(100vw - 32px));
-  padding: 20px 20px 18px;
+  bottom: calc(100% + 14px);
+  width: min(286px, calc(100vw - 32px));
+  padding: 22px 22px 20px;
   background: #fff;
-  border: 1px solid rgba(77, 53, 51, 0.13);
-  box-shadow: 0 24px 48px -34px rgba(77, 53, 51, 0.55);
+  border: 1px solid rgba(77, 53, 51, 0.14);
+  border-radius: 2px;
+  box-shadow: 0 28px 54px -34px rgba(77, 53, 51, 0.6);
   text-transform: none;
   letter-spacing: 0.004em;
   color: var(--ink);
@@ -65,22 +83,23 @@
 .auth-panel[hidden] { display: none; }
 
 .auth-panel h2 {
-  margin: 0 0 14px;
+  margin: 0 0 16px;
   font-family: var(--serif);
   font-weight: 400;
-  font-size: 17px;
+  font-size: 19px;
   line-height: 1.2;
   letter-spacing: -0.015em;
 }
 
 .auth-field {
   display: block;
-  margin: 0 0 12px;
+  margin: 0 0 14px;
 }
 
 .auth-field span {
   display: block;
-  margin-bottom: 2px;
+  margin-bottom: 3px;
+  font-family: var(--sans);
   font-size: 8.5px;
   letter-spacing: 0.18em;
   text-transform: uppercase;
@@ -89,13 +108,13 @@
 
 .auth-field input {
   width: 100%;
-  padding: 5px 0;
+  padding: 6px 0;
   background: none;
   border: 0;
-  border-bottom: 1px solid rgba(77, 53, 51, 0.22);
+  border-bottom: 1px solid rgba(77, 53, 51, 0.24);
   border-radius: 0;
   font-family: var(--sans);
-  font-size: 13px;
+  font-size: 13.5px;
   font-weight: 300;
   letter-spacing: 0.004em;
   color: var(--ink);
@@ -103,30 +122,34 @@
 
 .auth-field input:focus {
   outline: none;
-  border-bottom-color: rgba(77, 53, 51, 0.55);
+  border-bottom-color: rgba(77, 53, 51, 0.6);
 }
 
 .auth-actions {
   display: flex;
-  align-items: baseline;
+  align-items: center;
   justify-content: space-between;
   gap: 12px;
-  margin-top: 16px;
+  margin-top: 18px;
 }
 
 .auth-submit {
-  padding: 4px 0;
-  background: none;
+  padding: 9px 15px 8px;
+  background: var(--ink);
+  color: #fff;
   border: 0;
-  border-bottom: 1px solid rgba(77, 53, 51, 0.35);
-  border-radius: 0;
+  border-radius: 999px;
   font-family: var(--sans);
   font-size: 9px;
+  font-weight: 400;
+  line-height: 1;
   letter-spacing: 0.18em;
   text-transform: uppercase;
-  color: var(--ink);
   cursor: pointer;
+  transition: background-color 0.3s ease;
 }
+
+.auth-submit:hover { background: #382523; }
 
 .auth-submit[disabled] { opacity: 0.45; cursor: default; }
 
@@ -147,24 +170,24 @@
 
 .auth-note {
   margin: 14px 0 0;
-  font-size: 11px;
+  font-family: var(--sans);
+  font-size: 11.5px;
   line-height: 1.6;
   color: var(--ink-body);
-  min-height: 0;
 }
 
 .auth-note:empty { margin: 0; }
 
 .auth-close {
   position: absolute;
-  top: 8px;
-  right: 10px;
+  top: 9px;
+  right: 11px;
   padding: 4px;
   background: none;
   border: 0;
   border-radius: 0;
   font-family: var(--sans);
-  font-size: 13px;
+  font-size: 14px;
   line-height: 1;
   color: var(--ink-credit);
   cursor: pointer;
@@ -173,14 +196,15 @@
 .auth-close:hover { color: var(--ink); }
 
 .auth-email {
-  margin: 0 0 14px;
-  font-size: 12px;
+  margin: 0 0 16px;
+  font-family: var(--sans);
+  font-size: 12.5px;
   line-height: 1.6;
   color: var(--ink-body);
   word-break: break-all;
 }
 
 @media (max-width: 480px) {
-  .auth { font-size: 9px; }
-  .auth-panel { padding: 18px 16px 16px; }
+  .auth-trigger { padding: 11px 17px 10px; font-size: 9.5px; }
+  .auth-panel { padding: 20px 18px 18px; }
 }
